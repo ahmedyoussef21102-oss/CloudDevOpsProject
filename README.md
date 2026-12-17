@@ -1,2 +1,68 @@
 # CloudDevOpsProject
-End-to-End Cloud DevOps Project
+
+End-to-End Cloud DevOps Project built as part of the iVolve training tasks.
+
+## Project Overview
+
+The project aims to build and deploy a microservices application through
+a complete Cloud DevOps workflow, from local containerization to AWS,
+Kubernetes, CI/CD, and GitOps.
+
+## Application Architecture
+
+The application contains:
+
+| Component | Technology | Responsibility |
+|---|---|---|
+| Frontend | Node.js, Express, EJS | Web interface |
+| Auth Service | Python, Flask | Registration and authentication |
+| Roadmap Service | Java, Spring Boot | DevOps roadmap API |
+| Database | MySQL 8.0 | User data persistence |
+
+## Repository Structure
+
+```text
+CloudDevOpsProject/
+├── Ansible/
+├── Application/
+│   └── source/
+├── ArgoCD/
+├── Docker/
+├── Documentation/
+├── Jenkins/
+├── Kubernetes/
+├── Terraform/
+└── README.md
+```
+
+## Completed: Docker Compose
+
+The application has been built and deployed locally using Docker Compose.
+
+- Four containers are running.
+- MySQL health check passed.
+- Frontend returned HTTP 200.
+- Auth health endpoint returned HTTP 200.
+- Auth confirmed its database connection.
+- Roadmap API returned HTTP 200.
+- Inter-service communication was verified over the Docker network.
+
+See [Docker Compose Documentation](Documentation/Docker-Compose.md).
+
+## Planned Project Phases
+
+1. Docker and Docker Compose.
+2. AWS infrastructure using Terraform:
+   VPC, subnets, EC2, EKS, ECR, S3, and IAM.
+3. Jenkins configuration using Ansible.
+4. CI/CD pipelines using Jenkins.
+5. Kubernetes application deployment.
+6. GitOps deployment using ArgoCD.
+7. Final project documentation.
+
+## Security
+
+- Do not commit real passwords, access keys, private keys,
+  `.env` files, or Terraform state files.
+- Use AWS IAM roles and least-privilege permissions.
+- Review AWS costs before provisioning paid resources.

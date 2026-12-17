@@ -1,0 +1,76 @@
+services:
+
+  mysql:
+    image: mysql:8.0
+    container_name: ivolve-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-RootDev123!}
+      MYSQL_DATABASE: ivolve
+      MYSQL_USER: ${DB_USER:-ivolve_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-Iv0lveDev123!}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - ivolve-network
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - mysqladmin ping -h 127.0.0.1 -uroot -p"$${MYSQL_ROOT_PASSWORD}" --silent
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  auth-service:
+    build:
+      context: ../Application/source/auth-service
+      dockerfile: Dockerfile
+    container_name: ivolve-auth
+    restart: unless-stopped
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: ${DB_USER:-ivolve_user}
+      DB_PASSWORD: ${DB_PASSWORD:-Iv0lveDev123!}
+      DB_NAME: ivolve
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - ivolve-network
+
+  roadmap-service:
+    build:
+      context: ../Application/source/roadmap-service
+      dockerfile: Dockerfile
+    container_name: ivolve-roadmap
+    restart: unless-stopped
+    networks:
+      - ivolve-network
+
+  frontend:
+    build:
+      context: ../Application/source/frontend
+      dockerfile: Dockerfile
+    container_name: ivolve-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      AUTH_SERVICE_URL: http://auth-service:5000
+      ROADMAP_SERVICE_URL: http://roadmap-service:8080
+      SESSION_SECRET: ${SESSION_SECRET:-local-dev-session-secret}
+    depends_on:
+      - auth-service
+      - roadmap-service
+    networks:
+      - ivolve-network
+
+volumes:
+  mysql_data:
+
+networks:
+  ivolve-network:
+    driver: bridge
