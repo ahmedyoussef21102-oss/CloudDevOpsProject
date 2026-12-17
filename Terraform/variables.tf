@@ -60,3 +60,24 @@ variable "ecr_repositories" {
   type        = set(string)
   default     = ["auth-service", "roadmap-service", "frontend"]
 }
+
+variable "admin_cidr" {
+  description = "Trusted administrator IPv4 CIDR for Jenkins access"
+  type        = string
+
+  validation {
+    condition     = can(cidrhost(var.admin_cidr, 0))
+    error_message = "admin_cidr must be a valid IPv4 CIDR block."
+  }
+}
+
+variable "jenkins_ami_id" {
+  description = "Verified Amazon Linux 2023 AMI ID for the selected AWS region"
+  type        = string
+}
+
+variable "jenkins_instance_type" {
+  description = "Jenkins EC2 instance type"
+  type        = string
+  default     = "t3.medium"
+}

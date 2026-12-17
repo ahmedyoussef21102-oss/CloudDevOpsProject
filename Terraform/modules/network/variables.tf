@@ -22,3 +22,8 @@ variable "enable_nat_gateway" {
   type    = bool
   default = false
 }
+
+variable "admin_cidr" {
+  description = "Trusted administrator IPv4 CIDR"
+  type        = string
+}

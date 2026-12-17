@@ -78,3 +78,16 @@ See [Docker Compose Documentation](Documentation/Docker-Compose.md).
 - AWS deployment is pending account permissions and cost review.
 
 Documentation: [Terraform ECR Module](Documentation/AWS/Terraform-ECR.md)
+
+## Completed: Terraform Jenkins Server Module (Configuration)
+
+- Jenkins EC2 instance in the public subnet.
+- Security Group restricts SSH (22) and Jenkins UI (8080) to the administrator CIDR.
+- EC2 IAM role and instance profile with ECR permissions.
+- EC2 user data installs Java 21 and Jenkins.
+- Encrypted 20 GB gp3 root volume.
+- IMDSv2 required.
+- Terraform initialization and validation passed locally.
+- No AWS resources deployed; SCP permissions and cost review remain pending.
+
+Documentation: [Terraform Jenkins Server Module](Documentation/AWS/Terraform-Server.md)

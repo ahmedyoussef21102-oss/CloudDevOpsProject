@@ -53,3 +53,9 @@ This must be resolved by the organization administrator before deployment.
 - SSH is not opened to the internet by these ACL rules.
 - Public inbound also allows UDP ephemeral ports (1024-65535) for response traffic.
 - Private inbound also allows UDP ephemeral ports (1024-65535) for response traffic.
+## Jenkins administrator access
+
+- SSH (22) and Jenkins UI (8080) are allowed only from `admin_cidr`.
+- The Jenkins Security Group applies the same source restriction.
+- Replace the example CIDR with your trusted public IPv4 CIDR before deployment.
+- Never expose SSH or Jenkins UI to `0.0.0.0/0`.

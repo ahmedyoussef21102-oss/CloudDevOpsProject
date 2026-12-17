@@ -7,3 +7,12 @@ private_subnet_cidrs = ["10.0.11.0/24", "10.0.12.0/24"]
 
 # Keep false until NAT Gateway cost is approved.
 enable_nat_gateway = false
+
+# Replace with your trusted public IP address, for example x.x.x.x/32
+admin_cidr = "203.0.113.10/32"
+
+# Replace with a verified Amazon Linux 2023 AMI ID for the selected region.
+jenkins_ami_id = "ami-REPLACE-WITH-VERIFIED-ID"
+
+# Jenkins EC2 instance type (billable).
+jenkins_instance_type = "t3.medium"

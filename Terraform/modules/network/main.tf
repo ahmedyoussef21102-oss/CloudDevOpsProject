@@ -227,3 +227,25 @@ resource "aws_network_acl_rule" "private_ephemeral_udp_ingress" {
   from_port      = 1024
   to_port        = 65535
 }
+
+resource "aws_network_acl_rule" "public_ssh_admin" {
+  network_acl_id = aws_network_acl.public.id
+  rule_number    = 140
+  protocol       = "tcp"
+  rule_action    = "allow"
+  egress         = false
+  cidr_block     = var.admin_cidr
+  from_port      = 22
+  to_port        = 22
+}
+
+resource "aws_network_acl_rule" "public_jenkins_admin" {
+  network_acl_id = aws_network_acl.public.id
+  rule_number    = 150
+  protocol       = "tcp"
+  rule_action    = "allow"
+  egress         = false
+  cidr_block     = var.admin_cidr
+  from_port      = 8080
+  to_port        = 8080
+}
