@@ -17,3 +17,14 @@ output "nat_gateway_ids" {
   description = "NAT Gateway IDs, if enabled"
   value       = module.network.nat_gateway_ids
 }
+
+
+output "public_network_acl_id" {
+  description = "ID of the public Network ACL"
+  value       = module.network.public_network_acl_id
+}
+
+output "private_network_acl_id" {
+  description = "ID of the private Network ACL"
+  value       = module.network.private_network_acl_id
+}

@@ -11,6 +11,7 @@ The network module defines:
 - Public route table with an Internet Gateway default route
 - Private route table
 - Optional single NAT Gateway and Elastic IP
+- Separate public and private Network ACLs with explicit ingress and egress rules
 
 ## Cost and safety
 
@@ -40,3 +41,15 @@ terraform validate
 The configured IAM principal is blocked by an AWS Organizations
 Service Control Policy from describing Availability Zones and VPCs.
 This must be resolved by the organization administrator before deployment.
+
+
+## Network ACL rules
+
+- Public inbound: HTTP (80), HTTPS (443), and ephemeral TCP ports (1024-65535).
+- Public outbound: all traffic.
+- Private inbound: traffic from the VPC CIDR and ephemeral TCP ports for return traffic.
+- Private outbound: all traffic.
+- Network ACLs are stateless. Security Groups should also be configured on workloads.
+- SSH is not opened to the internet by these ACL rules.
+- Public inbound also allows UDP ephemeral ports (1024-65535) for response traffic.
+- Private inbound also allows UDP ephemeral ports (1024-65535) for response traffic.
