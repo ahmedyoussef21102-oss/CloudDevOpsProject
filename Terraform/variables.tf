@@ -1,0 +1,56 @@
+variable "aws_region" {
+  description = "AWS region"
+  type        = string
+  default     = "ap-south-1"
+}
+
+variable "project_name" {
+  description = "Project name used for resource naming"
+  type        = string
+  default     = "clouddevops"
+}
+
+variable "availability_zones" {
+  description = "Two Availability Zones. Confirm these with the account administrator."
+  type        = list(string)
+  default     = ["ap-south-1a", "ap-south-1b"]
+
+  validation {
+    condition     = length(var.availability_zones) == 2
+    error_message = "Exactly two Availability Zones must be provided."
+  }
+}
+
+variable "vpc_cidr" {
+  description = "VPC CIDR block"
+  type        = string
+  default     = "10.0.0.0/16"
+}
+
+variable "public_subnet_cidrs" {
+  description = "Public subnet CIDR blocks"
+  type        = list(string)
+  default     = ["10.0.1.0/24", "10.0.2.0/24"]
+
+  validation {
+    condition     = length(var.public_subnet_cidrs) == length(var.availability_zones)
+    error_message = "The number of public subnets must match the number of Availability Zones."
+  }
+}
+
+variable "private_subnet_cidrs" {
+  description = "Private subnet CIDR blocks"
+  type        = list(string)
+  default     = ["10.0.11.0/24", "10.0.12.0/24"]
+
+  validation {
+    condition     = length(var.private_subnet_cidrs) == length(var.availability_zones)
+    error_message = "The number of private subnets must match the number of Availability Zones."
+  }
+}
+
+variable "enable_nat_gateway" {
+  description = "Create one NAT Gateway (billable resource)"
+  type        = bool
+  default     = false
+}

@@ -1,0 +1,13 @@
+===== AWS IDENTITY =====
+{
+    "UserId": "[REDACTED]",
+    "Account": "[REDACTED]",
+    "Arn": "arn:aws:iam::[REDACTED]:user/[REDACTED-IAM-USER]"
+}
+
+===== EC2 REGIONS PERMISSION =====
+ap-south-1
+
+===== EC2 AVAILABILITY ZONES PERMISSION =====
+
+aws: [ERROR]: An error occurred (UnauthorizedOperation) when calling the DescribeAvailabilityZones operation: You are not authorized to perform this operation. User: arn:aws:iam::[REDACTED]:user/[REDACTED-IAM-USER] is not authorized to perform: ec2:DescribeAvailabilityZones with an explicit deny in a service control policy: [REDACTED-ORGANIZATION-POLICY]. Go to [REDACTED-AUTHORIZATION-DETAILS-URL] for complete details, or call the GetRequestAuthorizationDetails API with the following authorization id: [REDACTED-AUTHORIZATION-ID]
