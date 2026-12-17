@@ -103,3 +103,18 @@ Documentation: [Terraform Jenkins Server Module](Documentation/AWS/Terraform-Ser
 - Execution against EC2 is pending infrastructure provisioning and access.
 
 Documentation: [Ansible Jenkins Configuration](Documentation/AWS/Ansible-Jenkins.md)
+
+## Completed: Jenkins ECR Build Pipeline (Configuration)
+
+- Added a Jenkins declarative pipeline for the Auth, Roadmap, and Frontend services.
+- Added Docker image build and push stages for the three private ECR repositories.
+- Uses the EC2 instance profile for AWS authentication; no static AWS keys are stored.
+- Generates unique image tags because ECR repositories are immutable.
+- Attempts local image cleanup after each pipeline run.
+- Updated Jenkins EC2 user data to install AWS CLI v2.
+- Added pipeline documentation.
+
+The pipeline has not been executed against AWS. Infrastructure deployment,
+organization SCP restrictions, and cost review remain pending.
+
+Documentation: [Jenkins ECR Pipeline](Documentation/AWS/Jenkins-ECR-Pipeline.md)
