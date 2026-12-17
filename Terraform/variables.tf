@@ -54,3 +54,9 @@ variable "enable_nat_gateway" {
   type        = bool
   default     = false
 }
+
+variable "ecr_repositories" {
+  description = "Application services that need ECR repositories"
+  type        = set(string)
+  default     = ["auth-service", "roadmap-service", "frontend"]
+}

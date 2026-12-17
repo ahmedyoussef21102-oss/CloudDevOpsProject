@@ -28,3 +28,13 @@ output "private_network_acl_id" {
   description = "ID of the private Network ACL"
   value       = module.network.private_network_acl_id
 }
+
+output "ecr_repository_urls" {
+  description = "ECR repository URLs for application services"
+  value       = module.ecr.repository_urls
+}
+
+output "ecr_repository_arns" {
+  description = "ECR repository ARNs for application services"
+  value       = module.ecr.repository_arns
+}

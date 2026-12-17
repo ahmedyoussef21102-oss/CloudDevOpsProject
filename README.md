@@ -66,3 +66,15 @@ See [Docker Compose Documentation](Documentation/Docker-Compose.md).
   `.env` files, or Terraform state files.
 - Use AWS IAM roles and least-privilege permissions.
 - Review AWS costs before provisioning paid resources.
+
+## Completed: Terraform ECR Module (Configuration)
+
+- Created private ECR repositories for Auth Service, Roadmap Service, and Frontend.
+- Enabled AES256 encryption and image scanning on push.
+- Configured immutable image tags.
+- Added lifecycle policies for image retention.
+- Added repository URLs and ARNs as Terraform outputs.
+- Terraform initialization and validation passed locally.
+- AWS deployment is pending account permissions and cost review.
+
+Documentation: [Terraform ECR Module](Documentation/AWS/Terraform-ECR.md)
