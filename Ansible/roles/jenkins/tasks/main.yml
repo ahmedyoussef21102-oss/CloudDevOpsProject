@@ -1,0 +1,29 @@
+---
+- name: Install Jenkins and Docker packages
+  ansible.builtin.dnf:
+    name: "{{ jenkins_packages }}"
+    state: present
+
+- name: Ensure Docker group exists
+  ansible.builtin.group:
+    name: "{{ docker_group }}"
+    state: present
+
+- name: Add Jenkins user to Docker group
+  ansible.builtin.user:
+    name: "{{ jenkins_user }}"
+    groups: "{{ docker_group }}"
+    append: true
+  notify: Restart Jenkins
+
+- name: Enable and start Docker
+  ansible.builtin.service:
+    name: "{{ docker_service }}"
+    enabled: true
+    state: started
+
+- name: Enable and start Jenkins
+  ansible.builtin.service:
+    name: "{{ jenkins_service }}"
+    enabled: true
+    state: started

@@ -91,3 +91,15 @@ Documentation: [Terraform ECR Module](Documentation/AWS/Terraform-ECR.md)
 - No AWS resources deployed; SCP permissions and cost review remain pending.
 
 Documentation: [Terraform Jenkins Server Module](Documentation/AWS/Terraform-Server.md)
+
+## Completed: Ansible Jenkins Configuration
+
+- Created Ansible configuration and Jenkins inventory template.
+- Created a reusable Jenkins role.
+- Added tasks to manage Java, Jenkins, Docker, services, and Docker group membership.
+- Added a playbook to configure the Jenkins EC2 server.
+- Added Ansible documentation.
+- Local syntax validation is performed without connecting to AWS.
+- Execution against EC2 is pending infrastructure provisioning and access.
+
+Documentation: [Ansible Jenkins Configuration](Documentation/AWS/Ansible-Jenkins.md)

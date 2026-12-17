@@ -1,0 +1,10 @@
+---
+jenkins_packages:
+  - java-21-amazon-corretto
+  - docker
+  - jenkins
+
+jenkins_service: jenkins
+docker_service: docker
+jenkins_user: jenkins
+docker_group: docker
