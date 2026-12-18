@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: auth-service
-          image: REPLACE_WITH_ECR_REGISTRY/auth-service:REPLACE_WITH_BUILD_TAG
+          image: REPLACE_WITH_ECR_REGISTRY/clouddevops/auth-service:REPLACE_WITH_BUILD_TAG
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

@@ -73,6 +73,11 @@ pipeline {
         always {
             sh '''
                 set +e
+                AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text 2>/dev/null)
+                if [ -n "$AWS_ACCOUNT_ID" ]; then
+                    ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+                    docker logout "$ECR_REGISTRY"
+                fi
 
                 if [ -n "${ECR_REGISTRY:-}" ]; then
                     docker logout "$ECR_REGISTRY"

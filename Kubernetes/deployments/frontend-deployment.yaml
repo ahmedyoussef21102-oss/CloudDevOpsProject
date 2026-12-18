@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: REPLACE_WITH_ECR_REGISTRY/frontend:REPLACE_WITH_BUILD_TAG
+          image: REPLACE_WITH_ECR_REGISTRY/clouddevops/frontend:REPLACE_WITH_BUILD_TAG
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: roadmap-service
-          image: REPLACE_WITH_ECR_REGISTRY/roadmap-service:REPLACE_WITH_BUILD_TAG
+          image: REPLACE_WITH_ECR_REGISTRY/clouddevops/roadmap-service:REPLACE_WITH_BUILD_TAG
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
