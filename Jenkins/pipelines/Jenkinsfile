@@ -1,3 +1,5 @@
+@Library('clouddevops-shared') _
+
 pipeline {
     agent any
 
@@ -7,7 +9,7 @@ pipeline {
     }
 
     environment {
-        AWS_REGION  = 'ap-south-1'
+        AWS_REGION = 'ap-south-1'
         PROJECT_NAME = 'clouddevops'
     }
 
@@ -20,91 +22,111 @@ pipeline {
                         script: 'git rev-parse --short=12 HEAD',
                         returnStdout: true
                     ).trim()
-
                     env.IMAGE_TAG = "${BUILD_NUMBER}-${GIT_COMMIT_SHORT}"
                 }
             }
         }
 
-        stage('Build and Push Images to ECR') {
+        stage('Prepare ECR') {
             steps {
+                script {
+                    env.AWS_ACCOUNT_ID = sh(
+                        script: 'aws sts get-caller-identity --query Account --output text',
+                        returnStdout: true
+                    ).trim()
+                    env.ECR_REGISTRY = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+                }
                 sh '''
-                    set -euo pipefail
-
-                    echo "Detecting AWS account through EC2 IAM Role..."
-                    AWS_ACCOUNT_ID=$(aws sts get-caller-identity \
-                        --query Account --output text)
-
-                    ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
-                    export ECR_REGISTRY
-
-                    echo "Logging in to Amazon ECR..."
-                    aws ecr get-login-password --region "$AWS_REGION" \
-                      | docker login --username AWS --password-stdin "$ECR_REGISTRY"
-
-                    build_and_push() {
-                        SERVICE="$1"
-                        CONTEXT="$2"
-                        IMAGE="${ECR_REGISTRY}/${PROJECT_NAME}/${SERVICE}:${IMAGE_TAG}"
-
-                        echo "Building ${SERVICE}..."
-                        docker build -t "$IMAGE" "$CONTEXT"
-
-                        echo "Pushing ${SERVICE}..."
-                        docker push "$IMAGE"
-                    }
-
-                    build_and_push auth-service \
-                      Application/source/auth-service
-
-                    build_and_push roadmap-service \
-                      Application/source/roadmap-service
-
-                    build_and_push frontend \
-                      Application/source/frontend
-
-                    echo "All images pushed successfully."
+                    set -eu
+                    aws ecr get-login-password --region "$AWS_REGION" |
+                      docker login --username AWS --password-stdin "$ECR_REGISTRY"
                 '''
+            }
+        }
+
+        stage('Build, Scan and Push Images') {
+            steps {
+                script {
+                    def services = [
+                        [name: 'auth-service', context: 'Application/source/auth-service'],
+                        [name: 'roadmap-service', context: 'Application/source/roadmap-service'],
+                        [name: 'frontend', context: 'Application/source/frontend']
+                    ]
+
+                    services.each { service ->
+                        cloudDevOps.buildScanPush(
+                            service: service.name,
+                            context: service.context,
+                            registry: env.ECR_REGISTRY,
+                            project: env.PROJECT_NAME,
+                            tag: env.IMAGE_TAG
+                        )
+                    }
+                }
+            }
+        }
+
+        stage('Update Kubernetes Manifests') {
+            steps {
+                script {
+                    ['auth-service', 'roadmap-service', 'frontend'].each { service ->
+                        cloudDevOps.updateManifest(
+                            service: service,
+                            registry: env.ECR_REGISTRY,
+                            project: env.PROJECT_NAME,
+                            tag: env.IMAGE_TAG
+                        )
+                    }
+                }
+            }
+        }
+
+        stage('Commit and Push Manifests') {
+            steps {
+                withCredentials([
+                    gitUsernamePassword(
+                        credentialsId: 'github-clouddevops',
+                        gitToolName: 'Default'
+                    )
+                ]) {
+                    sh '''
+                        set -eu
+                        git add Kubernetes/deployments/
+                        if ! git diff --cached --quiet; then
+                            git config user.name "Jenkins"
+                            git config user.email "jenkins@localhost"
+                            git commit -m "Update Kubernetes images to ${IMAGE_TAG} [skip ci]"
+                            git push origin HEAD:main
+                        else
+                            echo "No manifest changes to push."
+                        fi
+                    '''
+                }
             }
         }
     }
 
     post {
         always {
+            script {
+                if (env.ECR_REGISTRY && env.IMAGE_TAG) {
+                    cloudDevOps.cleanup(
+                        registry: env.ECR_REGISTRY,
+                        project: env.PROJECT_NAME,
+                        tag: env.IMAGE_TAG
+                    )
+                }
+            }
             sh '''
                 set +e
-                AWS_ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text 2>/dev/null)
-                if [ -n "$AWS_ACCOUNT_ID" ]; then
-                    ECR_REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
-                    docker logout "$ECR_REGISTRY"
-                fi
-
                 if [ -n "${ECR_REGISTRY:-}" ]; then
                     docker logout "$ECR_REGISTRY"
                 fi
-
-                if [ -n "${IMAGE_TAG:-}" ]; then
-                    AWS_ACCOUNT_ID=$(aws sts get-caller-identity \
-                        --query Account --output text 2>/dev/null)
-
-                    if [ -n "$AWS_ACCOUNT_ID" ]; then
-                        REGISTRY="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
-
-                        docker image rm \
-                          "${REGISTRY}/${PROJECT_NAME}/auth-service:${IMAGE_TAG}" \
-                          "${REGISTRY}/${PROJECT_NAME}/roadmap-service:${IMAGE_TAG}" \
-                          "${REGISTRY}/${PROJECT_NAME}/frontend:${IMAGE_TAG}" \
-                          2>/dev/null
-                    fi
-                fi
             '''
-            echo 'Pipeline finished. Local image cleanup attempted.'
         }
-
         success {
-            echo 'Build and ECR publishing completed successfully.'
+            echo 'Build, Trivy scan, ECR push and manifest update completed.'
         }
-
         failure {
             echo 'Pipeline failed. Review the stage logs.'
         }
