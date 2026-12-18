@@ -1,8 +1,13 @@
 ---
 jenkins_packages:
+  - wget
+  - fontconfig
+  - curl
+  - unzip
   - java-21-amazon-corretto
   - docker
   - jenkins
+  - trivy
 
 jenkins_service: jenkins
 docker_service: docker
