@@ -130,3 +130,22 @@ Documentation: [Jenkins ECR Pipeline](Documentation/AWS/Jenkins-ECR-Pipeline.md)
 The manifests have passed local Kustomize validation. They have not yet
 been deployed to a Kubernetes cluster. ECR image placeholders and private
 Secret values must be configured before deployment.
+
+## ArgoCD GitOps
+
+ArgoCD synchronizes Kubernetes manifests from Git automatically.
+
+- Application: `ArgoCD/application.yaml`
+- Documentation: `Documentation/ArgoCD-GitOps.md`
+- Source: `Kubernetes/`
+- Namespace: `ivolve`
+- Automated sync, self-heal, and prune are enabled.
+
+Install ArgoCD and connect the cluster before applying:
+
+```bash
+kubectl apply -f ArgoCD/application.yaml
+kubectl get applications -n argocd
+```
+
+Actual synchronization requires an installed ArgoCD instance and a running Kubernetes cluster.
