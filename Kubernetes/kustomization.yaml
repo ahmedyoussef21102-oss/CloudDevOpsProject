@@ -4,12 +4,14 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - configs/configmap.yaml
-  - database/mysql-pvc.yaml
-  - database/mysql-deployment.yaml
+  - database/mysql-statefulset.yaml
+  - database/mysql-headless-service.yaml
   - database/mysql-service.yaml
+  - database/storageclass.yaml
   - deployments/auth-deployment.yaml
   - deployments/roadmap-deployment.yaml
   - deployments/frontend-deployment.yaml
   - services/auth-service.yaml
   - services/roadmap-service.yaml
   - services/frontend-service.yaml
+  - services/frontend-ingress.yaml
