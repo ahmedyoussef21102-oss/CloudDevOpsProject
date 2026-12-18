@@ -32,3 +32,7 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+Kubernetes/configs/secret.yaml
+
+# Kubernetes runtime secrets
+Kubernetes/configs/secret.env

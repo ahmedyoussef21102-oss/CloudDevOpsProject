@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - configs/configmap.yaml
+  - database/mysql-pvc.yaml
+  - database/mysql-deployment.yaml
+  - database/mysql-service.yaml
+  - deployments/auth-deployment.yaml
+  - deployments/roadmap-deployment.yaml
+  - deployments/frontend-deployment.yaml
+  - services/auth-service.yaml
+  - services/roadmap-service.yaml
+  - services/frontend-service.yaml

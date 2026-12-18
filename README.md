@@ -118,3 +118,15 @@ The pipeline has not been executed against AWS. Infrastructure deployment,
 organization SCP restrictions, and cost review remain pending.
 
 Documentation: [Jenkins ECR Pipeline](Documentation/AWS/Jenkins-ECR-Pipeline.md)
+
+## Kubernetes Manifests
+
+- Added Kubernetes namespace, ConfigMap, and application Secrets configuration.
+- Added MySQL Deployment, Service, and PersistentVolumeClaim.
+- Added Deployments and ClusterIP Services for all application components.
+- Added Kustomize configuration for rendering the manifests.
+- See [Kubernetes Manifests Documentation](Documentation/Kubernetes-Manifests.md).
+
+The manifests have passed local Kustomize validation. They have not yet
+been deployed to a Kubernetes cluster. ECR image placeholders and private
+Secret values must be configured before deployment.
