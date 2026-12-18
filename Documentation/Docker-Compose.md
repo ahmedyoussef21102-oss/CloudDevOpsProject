@@ -27,14 +27,14 @@ All containers communicate through the Docker bridge network:
 
 ## 3. Services
 
-| Service | Technology | Internal Port |
-|---|---|---:|
-| frontend | Node.js / Express / EJS | 3000 |
-| auth-service | Python / Flask | 5000 |
-| roadmap-service | Java / Spring Boot | 8080 |
-| mysql | MySQL 8.0 | 3306 |
+| Service | Technology | Internal Port | Host Port |
+|---|---|---:|---:|
+| frontend | Node.js / Express / EJS | 3000 | 3000 |
+| auth-service | Python / Flask | 5000 | 5001 |
+| roadmap-service | Java / Spring Boot | 8080 | 18081 |
+| mysql | MySQL 8.0 | 3306 | Not published |
 
-The frontend is published on host port 3000.
+The frontend, Auth Service, and Roadmap Service are published on host ports 3000, 5001, and 18081 respectively. MySQL remains accessible only inside the Docker network. The alternate host ports avoid conflicts with existing host services on ports 5000, 8080, and 8081.
 
 ## 4. Persistence and Networking
 
@@ -110,6 +110,18 @@ const axios = require("axios");
 })();
 '
 ```
+
+### Host Endpoint Verification
+
+Run these checks from the repository host:
+
+```bash
+curl -i http://localhost:5001/health
+curl -i http://localhost:18081/api/roadmap
+curl -i http://localhost:3000
+```
+
+All three endpoints returned HTTP 200 during local verification.
 
 ## 8. MySQL Image Note
 

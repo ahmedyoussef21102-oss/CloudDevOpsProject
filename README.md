@@ -45,6 +45,7 @@ The application has been built and deployed locally using Docker Compose.
 - Auth health endpoint returned HTTP 200.
 - Auth confirmed its database connection.
 - Roadmap API returned HTTP 200.
+- Host endpoint checks passed: Auth (5001), Roadmap (18081), and Frontend (3000), all returned HTTP 200.
 - Inter-service communication was verified over the Docker network.
 
 See [Docker Compose Documentation](Documentation/Docker-Compose.md).

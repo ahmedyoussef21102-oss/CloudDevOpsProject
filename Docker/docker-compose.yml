@@ -27,6 +27,8 @@ services:
       context: ../Application/source/auth-service
       dockerfile: Dockerfile
     container_name: ivolve-auth
+    ports:
+      - "5001:5000"
     restart: unless-stopped
     environment:
       DB_HOST: mysql
@@ -45,6 +47,8 @@ services:
       context: ../Application/source/roadmap-service
       dockerfile: Dockerfile
     container_name: ivolve-roadmap
+    ports:
+      - "18081:8080"
     restart: unless-stopped
     networks:
       - ivolve-network
